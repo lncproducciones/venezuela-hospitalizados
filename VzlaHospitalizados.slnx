@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="VzlaHospitalizados.Api/VzlaHospitalizados.Api.csproj" />
+  <Project Path="VzlaHospitalizados.Core/VzlaHospitalizados.Core.csproj" />
+  <Project Path="VzlaHospitalizados.Web/VzlaHospitalizados.Web.csproj" />
+</Solution>

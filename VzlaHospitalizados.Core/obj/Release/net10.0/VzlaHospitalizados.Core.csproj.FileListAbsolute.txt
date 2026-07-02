@@ -1,0 +1,15 @@
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/bin/Release/net10.0/VzlaHospitalizados.Core.deps.json
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/bin/Release/net10.0/VzlaHospitalizados.Core.runtimeconfig.json
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/bin/Release/net10.0/VzlaHospitalizados.Core.dll
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/bin/Release/net10.0/VzlaHospitalizados.Core.pdb
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.csproj.AssemblyReference.cache
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.GeneratedMSBuildEditorConfig.editorconfig
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.AssemblyInfoInputs.cache
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.AssemblyInfo.cs
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.csproj.CoreCompileInputs.cache
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.sourcelink.json
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.dll
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/refint/VzlaHospitalizados.Core.dll
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.pdb
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/VzlaHospitalizados.Core.genruntimeconfig.cache
+/home/flynn/Github/vzla-hospitalizados/VzlaHospitalizados.Core/obj/Release/net10.0/ref/VzlaHospitalizados.Core.dll

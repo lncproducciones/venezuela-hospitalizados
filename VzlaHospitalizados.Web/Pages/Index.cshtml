@@ -1,0 +1,179 @@
+﻿@page
+@model VzlaHospitalizados.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Monitoreo de Pacientes Hospitalizados";
+}
+
+<div class="container mt-3">
+    
+    <div class="alert alert-warning border-start border-4 border-warning shadow-sm d-flex align-items-center p-3 mb-4 text-dark" role="alert">
+        <div class="me-3 fs-3">
+            <i class="cil-warning"></i>
+        </div>
+        <div>
+            <strong>INFORMACIÓN EXTRAOFICIAL:</strong> Los datos mostrados han sido recopilados de redes sociales y fuentes ciudadanas. Están sujetos a validación constante por parte de las autoridades y centros de salud.
+        </div>
+    </div>
+
+    <!-- Filtros de Búsqueda Avanzada -->
+    <div class="card mb-4 border-top-info shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="card-title m-0"><i class="cil-search me-2"></i>Filtros de Búsqueda Avanzada</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <!-- Mantener la página en 1 al aplicar nuevos filtros -->
+                <input type="hidden" name="PaginaActual" value="1" />
+
+                <div class="col-md-3">
+                    <label for="FiltroCedula" class="form-label text-secondary fw-bold">Cédula</label>
+                    <input type="text" class="form-control" id="FiltroCedula" asp-for="FiltroCedula" placeholder="Ej: V-123456">
+                </div>
+                <div class="col-md-3">
+                    <label for="FiltroNombre" class="form-label text-secondary fw-bold">Nombre del Paciente</label>
+                    <input type="text" class="form-control" id="FiltroNombre" asp-for="FiltroNombre" placeholder="Buscar por nombre...">
+                </div>
+                <div class="col-md-2">
+                    <label for="FiltroCentro" class="form-label text-secondary fw-bold">Centro Asistencial</label>
+                    <select class="form-select" id="FiltroCentro" asp-for="FiltroCentro">
+                        <option value="">-- Todos --</option>
+                        @foreach (var centro in Model.CentrosAsistenciales)
+                        {
+                            <option value="@centro">@centro</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="FiltroStatus" class="form-label text-secondary fw-bold">Estatus</label>
+                    <select class="form-select" id="FiltroStatus" asp-for="FiltroStatus">
+                        <option value="">-- Todos --</option>
+                        @foreach (var estatus in Model.EstatusDisponibles)
+                        {
+                            <option value="@estatus">@estatus</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end justify-content-between gap-2">
+                    <a href="/Index" class="btn btn-outline-secondary w-100">Limpiar</a>
+                    <button type="submit" class="btn btn-info text-white w-100"><i class="cil-filter me-1"></i>Filtrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de Resultados -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle m-0">
+                    <thead class="table-dark fs-7">
+                        <tr>
+                            <th class="px-3" style="width: 15%;">Cédula</th>
+                            <th style="width: 25%;">Nombre Completo</th>
+                            <th style="width: 25%;">Centro Asistencial</th>
+                            <th class="text-center" style="width: 10%;">Triage</th>
+                            <th class="text-center" style="width: 12%;">Estatus</th>
+                            <th class="text-end px-3" style="width: 13%;">Último Reporte</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Pacientes.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    <div class="fs-4 mb-2"><i class="cil-face-dead"></i></div>
+                                    No se encontraron registros activos de pacientes con los filtros seleccionados.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var paciente in Model.Pacientes)
+                            {
+                                string badgeTriage = paciente.Triage.ToLower() switch
+                                {
+                                    "rojo" => "bg-danger",
+                                    "amarillo" => "bg-warning text-dark",
+                                    "verde" => "bg-success",
+                                    _ => "bg-secondary"
+                                };
+
+                                string badgeStatus = paciente.Status.ToLower() switch
+                                {
+                                    "crítico" => "border border-danger text-danger",
+                                    "dado de alta" => "border border-secondary text-secondary",
+                                    "fallecido" => "bg-dark text-white",
+                                    "fallecio al ingreso" => "bg-dark text-white",
+                                    _ => "border border-success text-success"
+                                };
+
+                                <tr>
+                                    <td class="fw-bold px-3">@paciente.Cedula</td>
+                                    <td>@paciente.Nombre</td>
+                                    <td>@paciente.CentroAsistencial</td>
+                                    <td class="text-center">
+                                        <span class="badge @badgeTriage text-uppercase px-2.5 py-1.5 fs-8">@paciente.Triage</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge @badgeStatus text-uppercase px-2.5 py-1.5 fs-8 fw-semibold">@paciente.Status</span>
+                                    </td>
+                                    <td class="text-end text-muted px-3 fs-7">@paciente.FechaRegistro.ToLocalTime().ToString("g")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- CONTROLES DEL PAGINADOR INTERACTIVO (De 10 en 10) -->
+        @if (Model.TotalPaginas > 1)
+        {
+            <div class="card-footer bg-white border-top d-flex flex-column flex-sm-row justify-content-between align-items-center py-3 gap-3">
+                <div class="text-muted small">
+                    Mostrando del <strong>@(((Model.PaginaActual - 1) * 10) + 1)</strong> al <strong>@Math.Min(Model.PaginaActual * 10, Model.TotalRegistrosEncontrados)</strong> de un máximo de <strong>@Model.TotalRegistrosEncontrados</strong> registros de la búsqueda actual.
+                </div>
+                <nav aria-label="Navegación de resultados">
+                    <ul class="pagination pagination-sm m-0 justify-content-center">
+                        <!-- Botón de Página Anterior -->
+                        <li class="page-item @(Model.PaginaActual == 1 ? "disabled" : "")">
+                            <a class="page-item" 
+                               asp-page="./Index" 
+                               asp-route-PaginaActual="@(Model.PaginaActual - 1)"
+                               asp-route-FiltroCedula="@Model.FiltroCedula"
+                               asp-route-FiltroNombre="@Model.FiltroNombre"
+                               asp-route-FiltroCentro="@Model.FiltroCentro"
+                               asp-route-FiltroStatus="@Model.FiltroStatus" 
+                               class="page-link">Anterior</a>
+                        </li>
+
+                        <!-- Botones Numéricos de Página -->
+                        @for (int i = 1; i <= Model.TotalPaginas; i++)
+                        {
+                            <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                                <a asp-page="./Index" 
+                                   asp-route-PaginaActual="@i"
+                                   asp-route-FiltroCedula="@Model.FiltroCedula"
+                                   asp-route-FiltroNombre="@Model.FiltroNombre"
+                                   asp-route-FiltroCentro="@Model.FiltroCentro"
+                                   asp-route-FiltroStatus="@Model.FiltroStatus" 
+                                   class="page-link">@i</a>
+                            </li>
+                        }
+
+                        <!-- Botón de Página Siguiente -->
+                        <li class="page-item @(Model.PaginaActual == Model.TotalPaginas ? "disabled" : "")">
+                            <a asp-page="./Index" 
+                               asp-route-PaginaActual="@(Model.PaginaActual + 1)"
+                               asp-route-FiltroCedula="@Model.FiltroCedula"
+                               asp-route-FiltroNombre="@Model.FiltroNombre"
+                               asp-route-FiltroCentro="@Model.FiltroCentro"
+                               asp-route-FiltroStatus="@Model.FiltroStatus" 
+                               class="page-link">Siguiente</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        }
+    </div>
+</div>

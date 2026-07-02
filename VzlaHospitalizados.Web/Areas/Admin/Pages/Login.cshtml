@@ -1,0 +1,41 @@
+@page
+@model VzlaHospitalizados.Web.Areas.Admin.Pages.LoginModel
+@{
+    ViewData["Title"] = "Acceso Webmaster";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white text-center fw-bold py-3">
+                    <span class="h5">🔐 Control de Acceso Oficial</span>
+                </div>
+                <div class="card-body p-4">
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger py-2 small" role="alert">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">Correo institucional</label>
+                            <input type="email" asp-for="Email" class="form-control" required placeholder="webmaster@dominio.com" />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary">Contraseña de acceso</label>
+                            <input type="password" asp-for="Password" class="form-control" required placeholder="••••" />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark btn-lg fw-bold">Autenticar Webmaster</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="/" class="text-decoration-none small text-muted">← Volver al motor de búsqueda público</a>
+            </div>
+        </div>
+    </div>
+</div>

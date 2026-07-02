@@ -1,0 +1,57 @@
+@page
+@model VzlaHospitalizados.Web.Pages.Admin.CargarCsvModel
+@{
+    ViewData["Title"] = "Consolidación de Datos CSV";
+    Layout = "_Layout"; // Asegúrate de vincular tu Layout de CoreUI o Bootstrap
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Panel de Administración</h2>
+        <a href="/" class="btn btn-outline-secondary btn-sm">Ver Sitio Público</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Instrucciones de Formato
+                </div>
+                <div class="card-body small text-muted">
+                    <p class="mb-2">El archivo debe ser un <code>.csv</code> válido delimitado por tuberías (<strong>|</strong>).</p>
+                    <p class="mb-0"><strong>Estructura estricta:</strong><br />
+                    <code>NOMBRE|CEDULA|CENTRO_ASISTENCIAL|TRIAGE|STATUS</code></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white fw-bold">
+                    Cargar Consolidado de Hospitales
+                </div>
+                <div class="card-body p-4">
+                    @if (!string.IsNullOrEmpty(Model.Message))
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>Éxito:</strong> @Model.Message
+                        </div>
+                    }
+
+                    <form method="post" enctype="multipart/form-data" class="mt-2">
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary">Seleccione el Archivo Consolidado</label>
+                            <input type="file" asp-for="ArchivoCsv" class="form-control form-control-lg" accept=".csv" required />
+                            <div class="form-text">Los registros duplicados por Cédula se actualizarán automáticamente para mantener los datos limpios.</div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                Procesar e Inyectar en Base de Datos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

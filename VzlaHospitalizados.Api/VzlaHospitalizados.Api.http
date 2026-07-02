@@ -1,0 +1,6 @@
+@VzlaHospitalizados.Api_HostAddress = http://localhost:5246
+
+GET {{VzlaHospitalizados.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

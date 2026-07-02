@@ -1,0 +1,14 @@
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Web
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/appsettings.Development.json
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/appsettings.json
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Web.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Web.runtimeconfig.json
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Web.pdb
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/Microsoft.EntityFrameworkCore.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/Microsoft.EntityFrameworkCore.Relational.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/Npgsql.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/Npgsql.EntityFrameworkCore.PostgreSQL.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Core.dll
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Core.pdb
+/home/flynn/RLS/Sites/MICASAEAP/VzlaHospitalizados.Web/VzlaHospitalizados.Web.deps.json
