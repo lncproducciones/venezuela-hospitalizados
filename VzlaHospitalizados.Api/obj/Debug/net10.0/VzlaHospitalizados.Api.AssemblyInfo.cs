@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VzlaHospitalizados.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.26.6.28")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.26.6.28+0effa6cc439ac7bc74d41f0c27942a3c5505d28a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.26.6.28+7a7e6eb11cec8247fac510fb49717b53567de72f")]
 [assembly: System.Reflection.AssemblyProductAttribute("VzlaHospitalizados.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VzlaHospitalizados.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.26.6.28")]
