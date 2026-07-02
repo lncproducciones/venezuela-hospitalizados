@@ -39,7 +39,7 @@ HUMANS.md
 ## Configuración rápida (desarrollo)
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/lncproducciones/vzla-hospitalizados.git
+   git clone https://github.com/lncproducciones/venezuela-hospitalizados.git
    cd vzla-hospitalizados
    ```
 2. Configura la cadena de conexión PostgreSQL. Por defecto el código busca la conexión `DefaultConnection`. Ejemplo (en `VzlaHospitalizados.Web/appsettings.json` o variables de entorno):
